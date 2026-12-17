@@ -1,0 +1,20 @@
+[
+  {
+    "file": "concordia.pdf",
+    "title": "Introduction to Data Analytics - Machine Learning",
+    "url": "https://users.encs.concordia.ca/~gregb/home/PDF/comp499-lecture10-machine-learning.pdf",
+    "pages": [3, 4, 5, 16, 19, 20, 21, 22, 23, 24]
+  },
+  {
+    "file": "fermin.pdf",
+    "title": "Introduction to Supervised Learning",
+    "url": "https://fermin.perso.math.cnrs.fr/Files/Cours_Intro_MIAGE.pdf",
+    "pages": [6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+  },
+  {
+    "file": "jku.pdf",
+    "title": "Machine Learning: Supervised Techniques",
+    "url": "https://ml.jku.at/teaching/current/ws_mlstvl/ML_supervised.pdf",
+    "pages": [18, 19, 20, 21, 22, 23]
+  }
+]
