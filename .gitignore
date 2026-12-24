@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+*.pyc
+data/*.pdf
+vector_store/
+results.json
+*.db-wal
+*.db-shm
