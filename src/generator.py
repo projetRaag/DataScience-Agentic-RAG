@@ -7,8 +7,11 @@ from groq import Groq
 
 from config import LLM, MIN_SCORE
 from src.prompts import SYSTEM, build_prompt
-
-
+from evaluation.metrics import (
+    record_groq_start,
+    record_groq_failure,
+    record_groq_response
+)
 REFUS = "Information insuffisante dans le corpus."
 
 
@@ -41,28 +44,36 @@ def generate_answer(question, hits):
 
     # 3. Génération de la réponse
 
-    response = client.chat.completions.create(
-        model=LLM,
-        temperature=0,
+    record_groq_start()
 
-        response_format={
-            "type": "json_object"
-        },
+    try:
+        response = client.chat.completions.create(
+            model=LLM,
+            temperature=0,
 
-        messages=[
-            {
-                "role": "system",
-                "content": SYSTEM
+            response_format={
+                "type": "json_object"
             },
-            {
-                "role": "user",
-                "content": build_prompt(
-                    question,
-                    hits
-                )
-            }
-        ]
-    )
+
+            messages=[
+                {
+                    "role": "system",
+                    "content": SYSTEM
+                },
+                {
+                    "role": "user",
+                    "content": build_prompt(
+                        question,
+                        hits
+                    )
+                }
+            ]
+        )
+    except Exception:
+        record_groq_failure()
+        raise
+
+    record_groq_response(response)
 
     raw_response = response.choices[0].message.content
 
