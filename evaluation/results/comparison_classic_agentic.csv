@@ -1,0 +1,3 @@
+﻿architecture;questions;evaluated;accuracy;relevance;source_quality;hallucination_rate;mean_duration;mean_llm_calls;mean_input_tokens;mean_output_tokens;mean_total_tokens;token_measurements
+A;6;0;;;;;0.6681166666666667;0.8333333333333334;764.0;169.33333333333334;933.3333333333334;6
+B;6;0;;;;;6.8767;2.3333333333333335;4277.0;1080.0;5357.0;1

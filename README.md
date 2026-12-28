@@ -1,64 +1,230 @@
-# DataScience Assistant
+# DataScience Agentic RAG
 
-## Description
+Assistant intelligent multi-agent specialise
+en Machine Learning et Data Science.
 
-DataScience Assistant est un assistant documentaire intelligent basé sur l'architecture Retrieval-Augmented Generation (RAG), spécialisé dans le Machine Learning.
+## Equipe
 
-Il permet de poser des questions, de récupérer les passages documentaires pertinents et de générer des réponses accompagnées de citations vérifiables.
+- Manar Lhouel
+- Oumayma Bayar
 
-## Membres du projet
+## Contexte
 
-- Manar Lhouel : corpus documentaire, preprocessing, chunking, embeddings et indexation FAISS.
-- Oumayma Bayar : retrieval, prompt engineering, génération avec Groq et interface Streamlit.
-- Travail commun : intégration, tests, évaluation et documentation.
+Ce projet constitue une evolution de notre
+assistant documentaire RAG classique vers
+une architecture Agentic RAG Multi-Agent.
+
+## Fonctionnalites
+
+- Recherche documentaire dans des PDF.
+- Recherche vectorielle avec FAISS.
+- Interrogation dynamique de SQLite.
+- Recherche Web avec Tavily.
+- Orchestration dynamique avec LangGraph.
+- Memoire conversationnelle.
+- Reflection et correction automatique.
+- Validation des citations.
+- Guardrails et securite SQL.
+- Interface Streamlit.
+- Benchmark comparatif des architectures.
+
+## Architecture
+
+```mermaid
+flowchart TD
+
+    U[Utilisateur] --> UI[Streamlit]
+
+    UI --> G[Guardrails et Memoire]
+
+    G --> O[Orchestrateur LangGraph]
+
+    O --> D[Document Agent]
+    O --> S[SQL Agent]
+    O --> W[Web Agent]
+
+    D --> F[FAISS et PDF]
+
+    S --> DB[(SQLite)]
+
+    W --> T[Tavily API]
+
+    D --> SYN[Synthese]
+    S --> SYN
+    W --> SYN
+
+    SYN --> R[Reflection]
+
+    R -->|Correction| SYN
+
+    R -->|Validation| A[Reponse finale]
+```
+
+Voir [Architecture complete](docs/architecture_final.md).
 
 ## Technologies
 
-Python, PyMuPDF, LangChain Text Splitters, Sentence Transformers, FAISS, Groq API et Streamlit.
+- Python
+- LangChain
+- LangGraph
+- Groq
+- FAISS
+- Sentence Transformers
+- SQLite
+- Tavily
+- Streamlit
+- Pytest
+- Pandas
+- Matplotlib
 
 ## Installation
 
-1. Cloner le dépôt GitHub.
-2. Créer un environnement virtuel avec `py -3.11 -m venv .venv`.
-3. Activer l'environnement avec `source .venv/Scripts/activate` dans Git Bash sous Windows.
-4. Installer les dépendances avec `pip install -r requirements.txt`.
-5. Télécharger le corpus avec `python download_corpus.py`.
-6. Copier `.env.example` vers `.env`.
-7. Renseigner la clé API Groq et un modèle disponible.
+Cloner le depot :
 
-## Lancement
+```powershell
+git clone https://github.com/projetRaag/DataScience-Agentic-RAG.git
 
-Exécuter `streamlit run app.py`.
+cd DataScience-Agentic-RAG
+```
 
-L'application est accessible sur http://localhost:8501.
+Creer un environnement virtuel avec une version
+de Python compatible avec les dependances :
+
+```powershell
+python -m venv .venv
+
+.\.venv\Scripts\Activate.ps1
+```
+
+Installer les dependances :
+
+```powershell
+python -m pip install --upgrade pip
+
+python -m pip install -r requirements.txt
+```
+
+## Configuration
+
+Copier le fichier exemple :
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Renseigner les cles API Groq et Tavily
+dans le fichier .env.
+
+Ne jamais publier les cles API sur GitHub.
 
 ## Corpus documentaire
 
-Les documents proviennent de supports publics de Machine Learning. Leurs URL, noms de fichiers et pages sélectionnées sont disponibles dans `data/sources.json`.
+Le projet utilise trois documents universitaires :
 
-Les PDF et l'index vectoriel ne sont pas inclus dans le dépôt. Ils sont récupérés ou générés localement.
+- concordia.pdf
+- fermin.pdf
+- jku.pdf
 
-## Pipeline RAG
+Les fichiers doivent etre presents dans data/.
 
-Loading → Parsing → Preprocessing → Chunking → Embeddings → Indexing → Retrieval → Context Augmentation → Answer Generation.
+Le fichier data/sources.json conserve
+les references documentaires.
 
-## Fonctionnalités
+## Base de donnees
 
-- Questions et réponses documentaires.
-- Citations et sources avec numéros de pages.
-- Historique des échanges pendant la session.
-- Mode diagnostic.
-- Affichage des chunks et des scores de similarité.
-- Refus lorsque les informations documentaires sont insuffisantes.
+Pour initialiser une nouvelle base SQLite :
 
-## Tests
+```powershell
+python -m database.init_db
+```
 
-Tests unitaires : `python -m pytest -q`.
+Le catalogue de formations est fictif.
 
-Évaluation du RAG : `python -m tests.evaluate_rag`.
+Il contient des formations, des sessions
+et des inscriptions.
 
-Les résultats sont sauvegardés dans le fichier local `results.json`.
+L'integration SQL est limitee aux requetes
+en lecture seule.
 
-## Sécurité
+## Execution
 
-Les clés API sont configurées dans un fichier `.env` exclu du dépôt GitHub.
+### RAG classique
+
+```powershell
+python -m streamlit run app.py
+```
+
+### Agentic RAG
+
+```powershell
+python -m streamlit run app_agentic.py
+```
+
+## Tests unitaires
+
+```powershell
+python -m pytest -v
+```
+
+## Tests d'integration
+
+Ces tests utilisent les API externes.
+
+```powershell
+python -m tests.demo_final
+```
+
+## Benchmark
+
+### RAG classique
+
+```powershell
+python -m evaluation.benchmark_classic
+```
+
+### Agentic RAG documentaire
+
+```powershell
+python -m evaluation.benchmark_agentic --mode document
+```
+
+### Agentic RAG multi-source
+
+```powershell
+python -m evaluation.benchmark_agentic --mode full
+```
+
+### Evaluation
+
+```powershell
+python -m evaluation.analyze_results prepare
+```
+
+Completer manuellement le fichier
+evaluation/results/manual_evaluation.csv.
+
+```powershell
+python -m evaluation.analyze_results analyze
+
+python -m evaluation.final_report
+```
+
+## Documentation
+
+- [Architecture](docs/architecture_final.md)
+- [Benchmark](docs/benchmark_j4.md)
+- [Interface](docs/interface_j4.md)
+- [Resultats](docs/results_summary.md)
+- [Rapport final](docs/rapport_final.md)
+
+## Limites
+
+- Dependances aux API externes.
+- Latence variable.
+- Risque d'hallucinations.
+- Cout supplementaire des appels LLM.
+- Validation du perimetre non infaillible.
+
+## Projet academique
+
+Architecture 2 : Multi-Agent RAG.
