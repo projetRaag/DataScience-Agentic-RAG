@@ -1,4 +1,5 @@
 import json
+import warnings
 import pymupdf
 
 from config import DATA
@@ -25,6 +26,14 @@ def load_documents():
             )
 
         with pymupdf.open(path) as pdf:
+            if any(n < 1 or n > len(pdf) for n in item["pages"]):
+                warnings.warn(
+                    f"{path.name} ignoré ({len(pdf)} pages, sélection "
+                    f"{item['pages']}). Corpus partiel. Vérifiez sources.json "
+                    "ou relancez python download_corpus.py.",
+                    stacklevel=2,
+                )
+                continue
 
             for number in item["pages"]:
 
@@ -40,4 +49,6 @@ def load_documents():
                     "text": clean_text(raw)
                 })
 
+    if not pages:
+        raise ValueError("Aucune page disponible pour l'indexation.")
     return pages

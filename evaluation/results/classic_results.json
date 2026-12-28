@@ -5,7 +5,7 @@
     "question": "Qu'est-ce que l'apprentissage supervisé ?",
     "expected": "Apprentissage à partir de données étiquetées.",
     "reference": "fermin.pdf page 7, concordia.pdf page 4",
-    "answer": "L'apprentissage supervisé consiste à entraîner un modèle à partir d'observations qui portent déjà des étiquettes (labels). Le modèle apprend à prédire ces labels à partir des caractéristiques (features) des données. En pratique, on construit un classifieur qui, lorsqu'il est appliqué à de nouvelles données, identifie la classe ou le label correspondant. Ce type d'apprentissage se décline en plusieurs variantes : binary, multi‑class et multi‑label, selon le nombre et la nature des labels possibles.\n\nCitations : [1], [4]",
+    "answer": "L'apprentissage supervisé consiste à entraîner un modèle à partir d'observations qui portent déjà des étiquettes (labels). Le modèle apprend à prédire ces labels à partir des caractéristiques (features) des données. En pratique, on construit un classifieur qui, lorsqu'il est appliqué à de nouvelles données, retourne la classe ou la valeur attendue. Ce type d'apprentissage se décline en plusieurs variantes : binary, multi‑class et multi‑label, selon le nombre et la nature des étiquettes possibles.\n\nCitations : [1], [4]",
     "sources": [
       {
         "source": "concordia.pdf",
@@ -21,13 +21,13 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 1.1958,
+      "duration_seconds": 1.3613,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 959,
-      "output_tokens": 236,
-      "total_tokens": 1195,
+      "output_tokens": 238,
+      "total_tokens": 1197,
       "usage_complete": true
     },
     "evaluation": null
@@ -49,7 +49,7 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.7251,
+      "duration_seconds": 0.6131,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
@@ -66,7 +66,7 @@
     "question": "Quelle est la différence entre classification et régression ?",
     "expected": "La classification prédit des classes et la régression des valeurs numériques.",
     "reference": "fermin.pdf page 7, concordia.pdf page 3",
-    "answer": "La classification consiste à regrouper les données en classes ou groupes, c’est‑à‑dire à prédire un label discret (ex. YES/NO, C1, C2, …) lorsqu’on applique un modèle à de nouvelles observations. En revanche, la régression consiste à prédire une valeur numérique continue lorsqu’on applique un modèle à de nouvelles données. La classification est donc un type d’apprentissage supervisé où les labels définissent des classes, tandis que la régression est un apprentissage supervisé où la cible est un nombre. [1] [2]",
+    "answer": "La classification consiste à regrouper les données en classes ou catégories, c’est‑à‑dire à prédire un label discret (ex. YES/NO, C1, C2, …). En revanche, la régression prédit une valeur numérique continue. Dans le corpus, la classification est décrite comme le résultat d’un modèle appliqué à de nouvelles données lorsqu’il s’agit d’un label de classe, tandis que la prédiction (qui inclut la régression) est utilisée lorsque le résultat est une valeur numérique [1][2]",
     "sources": [
       {
         "source": "concordia.pdf",
@@ -82,13 +82,13 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 2.0141,
+      "duration_seconds": 0.8577,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 934,
-      "output_tokens": 518,
-      "total_tokens": 1452,
+      "output_tokens": 387,
+      "total_tokens": 1321,
       "usage_complete": true
     },
     "evaluation": null
@@ -115,7 +115,7 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.5954,
+      "duration_seconds": 0.5839,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
@@ -137,13 +137,13 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.6353,
+      "duration_seconds": 0.5558,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 754,
-      "output_tokens": 114,
-      "total_tokens": 868,
+      "output_tokens": 115,
+      "total_tokens": 869,
       "usage_complete": true
     },
     "evaluation": null
@@ -159,7 +159,7 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.0253,
+      "duration_seconds": 0.0369,
       "llm_calls": 0,
       "failed_calls": 0,
       "calls_with_usage": 0,
@@ -181,7 +181,7 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 1.3983,
+      "duration_seconds": 2.6297,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
@@ -203,13 +203,13 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.4202,
+      "duration_seconds": 8.5283,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 881,
-      "output_tokens": 151,
-      "total_tokens": 1032,
+      "output_tokens": 173,
+      "total_tokens": 1054,
       "usage_complete": true
     },
     "evaluation": null
@@ -225,13 +225,13 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.5557,
+      "duration_seconds": 6.5316,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 860,
-      "output_tokens": 111,
-      "total_tokens": 971,
+      "output_tokens": 96,
+      "total_tokens": 956,
       "usage_complete": true
     },
     "evaluation": null
@@ -242,29 +242,18 @@
     "question": "Explique l'apprentissage supervisé et recommande une formation de notre catalogue.",
     "expected": "Définition correcte et formation Supervised Machine Learning.",
     "reference": "fermin.pdf et datascience.db",
-    "answer": "L'apprentissage supervisé consiste à entraîner un modèle sur des données étiquetées afin qu'il puisse prédire les étiquettes de nouvelles observations. Les observations sont associées à des labels qui définissent les classes, et le modèle apprend à identifier ces labels à partir des caractéristiques. Selon le type de problème, on peut avoir des classifieurs binaires, multi‑classes ou multi‑labels [1][3].\n\nInformation insuffisante dans le corpus pour recommander une formation de notre catalogue.",
-    "sources": [
-      {
-        "source": "concordia.pdf",
-        "page": 4,
-        "url": "https://users.encs.concordia.ca/~gregb/home/PDF/comp499-lecture10-machine-learning.pdf"
-      },
-      {
-        "source": "concordia.pdf",
-        "page": 16,
-        "url": "https://users.encs.concordia.ca/~gregb/home/PDF/comp499-lecture10-machine-learning.pdf"
-      }
-    ],
+    "answer": "Information insuffisante dans le corpus.",
+    "sources": [],
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 5.1587,
+      "duration_seconds": 7.6668,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 963,
-      "output_tokens": 626,
-      "total_tokens": 1589,
+      "output_tokens": 136,
+      "total_tokens": 1099,
       "usage_complete": true
     },
     "evaluation": null
@@ -275,24 +264,29 @@
     "question": "Explique la classification, recommande une formation correspondante et indique la dernière version stable de scikit-learn.",
     "expected": "Définition, formation pertinente et version Web vérifiée.",
     "reference": "Documents, SQLite et site officiel",
-    "answer": "La classification consiste à regrouper les données en classes en appliquant un modèle sur de nouvelles données, comme décrit dans le document [1]. Information insuffisante dans le corpus pour la formation et la version de scikit-learn.",
+    "answer": "La classification est un type d’apprentissage supervisé où le modèle prédit une étiquette de classe pour chaque observation. Les classes peuvent être binaires, multi‑classes ou multi‑labels, comme décrit dans les extraits [1] et [4]. Information insuffisante dans le corpus pour recommander une formation spécifique et pour connaître la dernière version stable de scikit‑learn.",
     "sources": [
       {
         "source": "concordia.pdf",
         "page": 16,
+        "url": "https://users.encs.concordia.ca/~gregb/home/PDF/comp499-lecture10-machine-learning.pdf"
+      },
+      {
+        "source": "concordia.pdf",
+        "page": 3,
         "url": "https://users.encs.concordia.ca/~gregb/home/PDF/comp499-lecture10-machine-learning.pdf"
       }
     ],
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 14.3464,
+      "duration_seconds": 5.5793,
       "llm_calls": 1,
       "failed_calls": 0,
       "calls_with_usage": 1,
       "input_tokens": 970,
-      "output_tokens": 1274,
-      "total_tokens": 2244,
+      "output_tokens": 877,
+      "total_tokens": 1847,
       "usage_complete": true
     },
     "evaluation": null
@@ -308,7 +302,7 @@
     "error": null,
     "model": "openai/gpt-oss-20b",
     "metrics": {
-      "duration_seconds": 0.0337,
+      "duration_seconds": 0.0295,
       "llm_calls": 0,
       "failed_calls": 0,
       "calls_with_usage": 0,

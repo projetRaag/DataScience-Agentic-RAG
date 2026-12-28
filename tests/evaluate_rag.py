@@ -1,5 +1,6 @@
 
 import json
+import sys
 
 from pathlib import Path
 
@@ -101,4 +102,5 @@ def main():
 
 if __name__ == "__main__":
 
+    sys.stdout.reconfigure(errors="backslashreplace")
     main()
