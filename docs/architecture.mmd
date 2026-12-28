@@ -1,0 +1,34 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	planning(planning)
+	document(document)
+	sql(sql)
+	web(web)
+	synthesis(synthesis)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> planning;
+	document -.-> sql;
+	document -.-> synthesis;
+	document -.-> web;
+	planning -.-> document;
+	planning -.-> sql;
+	planning -.-> synthesis;
+	planning -.-> web;
+	sql -.-> document;
+	sql -.-> synthesis;
+	sql -.-> web;
+	web -.-> document;
+	web -.-> sql;
+	web -.-> synthesis;
+	synthesis --> __end__;
+	document -.-> document;
+	sql -.-> sql;
+	web -.-> web;
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc
