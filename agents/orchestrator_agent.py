@@ -109,7 +109,7 @@ def plan_question(question, allowed_agents):
 
     planner = model.with_structured_output(
         RoutingPlan,
-        method="function_calling"
+        method="json_schema"
     )
 
     payload = json.dumps({

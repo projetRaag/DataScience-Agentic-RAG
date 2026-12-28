@@ -1,4 +1,3 @@
-
 import json
 import time
 
@@ -20,12 +19,8 @@ from agents.orchestrator_agent import (
 
 def default_runners():
 
-    # Imports locaux pour faciliter le développement parallèle.
-
     from agents.document_agent import run_document_agent
-
     from agents.sql_agent import run_sql_agent
-
     from agents.web_agent import run_web_agent
 
     return {
@@ -40,7 +35,6 @@ def parse_tool_content(content):
     if isinstance(content, str):
 
         try:
-
             return json.loads(content)
 
         except json.JSONDecodeError:
@@ -72,8 +66,9 @@ def build_graph(
 
     synthesizer = synthesizer or synthesize_answer
 
-
-    # Noeud 1 : planification dynamique
+    # ==========================================
+    # NOEUD 1 : PLANIFICATION DYNAMIQUE
+    # ==========================================
 
     def planning_node(state: AgenticState):
 
@@ -103,6 +98,7 @@ def build_graph(
                     used_agents.add(name)
 
                 if len(valid_tasks) == 3:
+
                     break
 
             selected = [
@@ -111,8 +107,11 @@ def build_graph(
             ]
 
             return {
+
                 "pending": valid_tasks,
+
                 "selected_agents": selected,
+
                 "trace": state["trace"] + [{
                     "action": "planning",
                     "agents": selected,
@@ -122,15 +121,35 @@ def build_graph(
 
         except Exception as exc:
 
+            error_message = (
+                f"Planning : "
+                f"{type(exc).__name__} - {str(exc)}"
+            )
+
+            print("\n[ERREUR PLANNING]")
+
+            print(error_message)
+
             return {
+
                 "pending": [],
+
+                "selected_agents": [],
+
                 "errors": state["errors"] + [
-                    "Planning : " + type(exc).__name__
-                ]
+                    error_message
+                ],
+
+                "trace": state["trace"] + [{
+                    "action": "planning_error",
+                    "status": "error",
+                    "message": error_message
+                }]
             }
 
-
-    # Choix du prochain noeud
+    # ==========================================
+    # ROUTAGE DYNAMIQUE
+    # ==========================================
 
     def next_node(state: AgenticState):
 
@@ -140,8 +159,9 @@ def build_graph(
 
         return "synthesis"
 
-
-    # Noeuds specialises
+    # ==========================================
+    # NOEUDS SPECIALISES
+    # ==========================================
 
     def make_worker(agent_name):
 
@@ -152,10 +172,15 @@ def build_graph(
             start_time = time.perf_counter()
 
             observation = {
+
                 "agent": agent_name,
+
                 "question": task["question"],
+
                 "answer": "",
+
                 "evidence": [],
+
                 "status": "error"
             }
 
@@ -172,7 +197,9 @@ def build_graph(
                     if isinstance(message, ToolMessage):
 
                         observation["evidence"].append({
+
                             "tool": message.name,
+
                             "data": parse_tool_content(
                                 message.content
                             )
@@ -183,8 +210,11 @@ def build_graph(
                 )
 
                 statuses = [
+
                     evidence["data"].get("status")
+
                     for evidence in observation["evidence"]
+
                     if isinstance(evidence["data"], dict)
                 ]
 
@@ -199,20 +229,34 @@ def build_graph(
                 else:
 
                     errors.append(
-                        agent_name + ": aucune preuve exploitable"
+                        agent_name
+                        + ": aucune preuve exploitable"
                     )
 
             except Exception as exc:
 
-                errors.append(
-                    agent_name + ": " + type(exc).__name__
+                error_message = (
+                    f"{agent_name}: "
+                    f"{type(exc).__name__} - {str(exc)}"
                 )
+
+                print(
+                    f"\n[ERREUR AGENT "
+                    f"{agent_name.upper()}]"
+                )
+
+                print(error_message)
+
+                errors.append(error_message)
+
+                observation["status"] = "error"
 
             duration = (
                 time.perf_counter() - start_time
             )
 
             return {
+
                 "pending": state["pending"][1:],
 
                 "observations": (
@@ -220,10 +264,17 @@ def build_graph(
                 ),
 
                 "trace": state["trace"] + [{
+
                     "action": "agent_execution",
+
                     "agent": agent_name,
+
                     "status": observation["status"],
-                    "duration_seconds": round(duration, 3)
+
+                    "duration_seconds": round(
+                        duration,
+                        3
+                    )
                 }],
 
                 "errors": errors
@@ -231,15 +282,22 @@ def build_graph(
 
         return worker
 
-
-    # Noeud de synthese
+    # ==========================================
+    # NOEUD DE SYNTHESE
+    # ==========================================
 
     def synthesis_node(state: AgenticState):
 
         useful = [
+
             observation
+
             for observation in state["observations"]
-            if observation["status"] in {"ok", "empty"}
+
+            if observation["status"] in {
+                "ok",
+                "empty"
+            }
         ]
 
         if not state["selected_agents"]:
@@ -262,6 +320,7 @@ def build_graph(
         if not useful:
 
             return {
+
                 "answer": (
                     "Information insuffisante ou sources "
                     "indisponibles."
@@ -285,15 +344,36 @@ def build_graph(
 
         except Exception as exc:
 
+            error_message = (
+                f"Synthesis : "
+                f"{type(exc).__name__} - {str(exc)}"
+            )
+
+            print("\n[ERREUR SYNTHESE]")
+
+            print(error_message)
+
             return {
+
                 "answer": "Erreur pendant la synthèse.",
+
                 "errors": state["errors"] + [
-                    type(exc).__name__
-                ]
+                    error_message
+                ],
+
+                "trace": state["trace"] + [{
+
+                    "action": "synthesis_error",
+
+                    "status": "error",
+
+                    "message": error_message
+                }]
             }
 
-
-    # Construction du graphe
+    # ==========================================
+    # CONSTRUCTION DU GRAPHE
+    # ==========================================
 
     builder = StateGraph(AgenticState)
 
@@ -315,9 +395,13 @@ def build_graph(
     )
 
     routes = {
+
         "document": "document",
+
         "sql": "sql",
+
         "web": "web",
+
         "synthesis": "synthesis"
     }
 
@@ -348,6 +432,10 @@ def build_graph(
     return builder.compile()
 
 
+# ==========================================
+# EXECUTION DU WORKFLOW MULTI-AGENT
+# ==========================================
+
 def run_agentic(
     question,
     allowed_agents=None,
@@ -357,8 +445,11 @@ def run_agentic(
     if allowed_agents is None:
 
         allowed_agents = [
+
             "document",
+
             "sql",
+
             "web"
         ]
 
@@ -367,18 +458,28 @@ def run_agentic(
         graph = build_graph()
 
     initial_state = {
+
         "question": question,
+
         "allowed_agents": allowed_agents,
+
         "pending": [],
+
         "selected_agents": [],
+
         "observations": [],
+
         "trace": [],
+
         "errors": [],
+
         "answer": ""
     }
 
     return graph.invoke(
+
         initial_state,
+
         config={
             "recursion_limit": 15
         }
