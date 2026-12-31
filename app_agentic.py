@@ -147,7 +147,7 @@ with st.sidebar:
 
         "Nouvelle conversation",
 
-        use_container_width=True
+        width="stretch"
     ):
 
         st.session_state.agentic_messages = []
@@ -286,7 +286,7 @@ def render_sources(sources):
 
                     rows,
 
-                    use_container_width=True
+                    width="stretch"
                 )
 
             else:
@@ -626,6 +626,10 @@ def render_assistant(message):
             "workflow ont rencontré une erreur. "
             "Consultez le terminal."
         )
+
+        for error in result["errors"]:
+
+            st.code(error)
 
     render_metrics(
         metrics,
