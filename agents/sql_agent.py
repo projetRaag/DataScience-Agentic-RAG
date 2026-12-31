@@ -6,6 +6,8 @@ from langchain_groq import ChatGroq
 
 from config_agentic import (
     AGENT_MODEL,
+    AGENT_TIMEOUT,
+    AGENT_MAX_RETRIES,
     AGENT_RECURSION_LIMIT
 )
 
@@ -86,9 +88,11 @@ REGLES :
 def build_sql_agent():
 
     model = ChatGroq(
-        model=AGENT_MODEL,
-        temperature=0
-    )
+    model=AGENT_MODEL,
+    temperature=0,
+    timeout=AGENT_TIMEOUT,
+    max_retries=AGENT_MAX_RETRIES
+)
 
     return create_agent(
         model=model,
