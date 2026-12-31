@@ -6,6 +6,8 @@ from langchain_groq import ChatGroq
 
 from config_agentic import (
     AGENT_MODEL,
+    AGENT_TIMEOUT,
+    AGENT_MAX_RETRIES,
     AGENT_RECURSION_LIMIT
 )
 
@@ -33,6 +35,9 @@ Ne jamais inventer des URL, versions ou dates.
 
 Si les informations sont insuffisantes,
 signale cette limite.
+Privilegier les sources officielles :
+documentation officielle, GitHub du projet
+et annonces officielles de publication.
 """
 
 

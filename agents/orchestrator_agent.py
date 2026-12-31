@@ -9,7 +9,11 @@ from langchain_groq import ChatGroq
 
 import config_agentic
 
-from config_agentic import AGENT_MODEL
+from config_agentic import (
+    AGENT_MODEL,
+    AGENT_TIMEOUT,
+    AGENT_MAX_RETRIES
+)
 
 
 # ==========================================
